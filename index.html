@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>العميل حسن — مخطط الحياة ٢٠٢٧</title>
+  <style>
+    :root {
+      --green: #1B2A4A;
+      --forest-dark: #0F1A30;
+      --burgundy: #243B63;
+      --burgundy-dark: #13223B;
+      --orange: #D9A05B;
+      --orange-dark: #B8803E;
+      --parchment: #EEF2F7;
+      --parchment-soft: #F8FAFC;
+      --ink: #0F172A;
+      --shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: #E2E8F0;
+      color: var(--parchment);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .title-display {
+      font-family: Georgia, "Segoe UI", Tahoma, serif;
+      letter-spacing: 0.2px;
+    }
+
+    /* App Shell (RTL) */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      padding: 18px 10px 18px 18px;
+      gap: 0;
+      position: relative;
+      max-width: 1520px;
+      margin: 0 auto;
+    }
+
+    /* Floating Pill Tabs on Right (RTL start) */
+    .side-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 26px;
+      z-index: 20;
+      margin-left: -14px;
+      flex-shrink: 0;
+      width: 132px;
+    }
+    .pill-tab {
+      background: var(--orange);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 10px 12px;
+      font-weight: 800;
+      font-size: 12px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.3);
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .pill-tab:hover { transform: translateX(-4px); background: #E5B372; }
+    .pill-tab.active {
+      background: var(--burgundy);
+      color: var(--parchment);
+      border-color: var(--parchment);
+      transform: translateX(-6px);
+    }
+
+    /* Main Green Board */
+    .main-board {
+      flex: 1;
+      background: var(--green);
+      border-radius: 22px;
+      border: 3px solid var(--forest-dark);
+      box-shadow: var(--shadow);
+      padding: 20px 30px 26px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+      position: relative;
+    }
+
+    /* Top utility bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .clock-pill {
+      background: rgba(0,0,0,0.22);
+      border: 1px solid rgba(241,229,161,0.35);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-weight: 700;
+      color: var(--parchment);
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, filter 0.12s ease;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .btn:active { transform: scale(0.97); }
+    .btn-orange { background: var(--orange); color: var(--ink); border: 1.5px solid var(--ink); }
+    .btn-burgundy { background: var(--burgundy); color: var(--parchment); border: 1.5px solid rgba(241,229,161,0.4); }
+    .btn-dark { background: rgba(0,0,0,0.35); color: var(--parchment); border: 1px solid rgba(241,229,161,0.35); }
+    .btn-sm { padding: 4px 8px; font-size: 11px; border-radius: 8px; }
+
+    input[type="text"], input[type="number"], input[type="date"], select, textarea {
+      background: rgba(255, 250, 224, 0.94);
+      color: var(--ink);
+      border: 1.5px solid rgba(0,0,0,0.3);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-family: inherit;
+    }
+
+    /* Layout Helpers */
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+    .row { display: flex; align-items: center; gap: 8px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .hidden { display: none !important; }
+
+    /* Dashboard Split */
+    .dash-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* Welcome Banner + Mountain Sky */
+    .welcome-banner {
+      background: var(--burgundy);
+      border-radius: 18px;
+      border: 2px solid rgba(241,229,161,0.35);
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+    }
+    .welcome-top {
+      padding: 14px 18px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .welcome-top h1 {
+      font-size: 26px;
+      color: var(--parchment);
+      line-height: 1.2;
+    }
+    .welcome-sub {
+      font-size: 12px;
+      color: rgba(241,229,161,0.88);
+      margin-top: 3px;
+    }
+    .sky-wrap {
+      width: 100%;
+      height: 112px;
+      position: relative;
+      display: block;
+    }
+    .sky-controls {
+      position: absolute;
+      left: 8px;
+      bottom: 6px;
+      display: flex;
+      gap: 4px;
+    }
+    .sky-chip {
+      background: rgba(0,0,0,0.45);
+      color: var(--parchment);
+      border: 1px solid rgba(241,229,161,0.35);
+      border-radius: 999px;
+      font-size: 10px;
+      padding: 2px 7px;
+      cursor: pointer;
+    }
+    .sky-chip.active { background: var(--orange); color: var(--ink); border-color: var(--ink); font-weight: 800; }
+
+    /* Cards */
+    .card {
+      background: rgba(0, 0, 0, 0.22);
+      border: 1.5px solid rgba(241, 229, 161, 0.26);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .card-burgundy { background: var(--burgundy); border-color: rgba(241,229,161,0.32); }
+    .card-title {
+      font-size: 15px;
+      color: var(--parchment);
+      font-weight: 700;
+    }
+
+    /* Scalloped Orange Agent Quarters Frame */
+    .room-frame {
+      background: var(--orange);
+      border-radius: 18px;
+      padding: 12px;
+      position: relative;
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      box-shadow: var(--shadow);
+      --cut: 16px;
+      -webkit-mask:
+        radial-gradient(circle var(--cut) at 0 0, transparent 98%, #000 100%) top left,
+        radial-gradient(circle var(--cut) at 100% 0, transparent 98%, #000 100%) top right,
+        radial-gradient(circle var(--cut) at 0 100%, transparent 98%, #000 100%) bottom left,
+        radial-gradient(circle var(--cut) at 100% 100%, transparent 98%, #000 100%) bottom right;
+      -webkit-mask-size: 51% 51%;
+      -webkit-mask-repeat: no-repeat;
+    }
+    .room-stage {
+      background: #2b1d14;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      overflow: hidden;
+      position: relative;
+      perspective: 900px;
+      cursor: grab;
+      user-select: none;
+    }
+    .room-stage:active { cursor: grabbing; }
+    #room-tilt {
+      transition: transform 0.18s ease-out;
+      transform-style: preserve-3d;
+      width: 100%;
+    }
+    .room-svg { width: 100%; height: auto; display: block; }
+    .room-hint {
+      position: absolute;
+      right: 8px;
+      top: 8px;
+      background: rgba(20,12,8,0.68);
+      color: var(--parchment);
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .room-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .room-hotspot { cursor: pointer; transition: filter 0.15s ease; }
+    .room-hotspot:hover { filter: brightness(1.12); }
+
+    @keyframes floatMote {
+      0%, 100% { transform: translateY(0px); opacity: 0.35; }
+      50% { transform: translateY(-9px); opacity: 0.9; }
+    }
+    @keyframes zzzFloat {
+      0% { transform: translate(0,0) scale(0.8); opacity: 0; }
+      40% { opacity: 1; }
+      100% { transform: translate(14px,-26px) scale(1.15); opacity: 0; }
+    }
+    .mote { animation: floatMote 4.5s ease-in-out infinite; }
+    .zzz { animation: zzzFloat 2.4s ease-in-out infinite; font-weight: 800; fill: var(--parchment); }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      padding: 5px 7px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+    }
+    .check-row input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--orange);
+      cursor: pointer;
+    }
+    .done-text { text-decoration: line-through; opacity: 0.6; }
+    .prog-track {
+      width: 100%;
+      height: 9px;
+      background: rgba(0,0,0,0.35);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--orange), var(--parchment));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Calendar Grid */
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      text-align: center;
+    }
+    .cal-head { font-size: 10px; font-weight: 800; opacity: 0.78; padding: 3px 0; }
+    .cal-day {
+      background: rgba(255,255,255,0.08);
+      border-radius: 7px;
+      padding: 5px 2px;
+      font-size: 11px;
+      min-height: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+    .cal-day.today { background: var(--orange); color: var(--ink); font-weight: 900; border: 1.5px solid var(--ink); }
+    .cal-day.empty { background: transparent; }
+    .cal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--parchment); }
+    .cal-day.today .cal-dot { background: var(--burgundy); }
+
+    /* Habits Matrix */
+    .habit-table-wrap { overflow-x: auto; }
+    .habit-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    .habit-table th, .habit-table td {
+      padding: 6px 5px;
+      border-bottom: 1px solid rgba(241,229,161,0.16);
+      text-align: center;
+    }
+    .habit-table th:first-child, .habit-table td:first-child { text-align: right; white-space: nowrap; }
+    .mini-box {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1px solid rgba(241,229,161,0.45);
+      background: rgba(0,0,0,0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 10px;
+      color: var(--ink);
+    }
+    .mini-box.checked { background: var(--orange); border-color: var(--ink); font-weight: 900; }
+
+    /* Vision Board */
+    .vision-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .vision-tile {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid rgba(241,229,161,0.35);
+      background: rgba(0,0,0,0.3);
+      aspect-ratio: 1 / 1;
+    }
+    .vision-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .vision-del {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      background: rgba(0,0,0,0.7);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      cursor: pointer;
+      font-size: 11px;
+    }
+
+    /* Year in Squares */
+    .squares-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(18px, 1fr));
+      gap: 4px;
+    }
+    .sq {
+      aspect-ratio: 1 / 1;
+      border-radius: 3px;
+      background: rgba(0,0,0,0.28);
+      border: 1px solid rgba(241,229,161,0.2);
+      cursor: pointer;
+    }
+    .sq.filled { background: var(--orange); border-color: var(--ink); }
+    .sq.future { opacity: 0.55; }
+
+    /* Modals & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.68);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #2f2018;
+      color: var(--parchment);
+      border: 2.5px solid var(--orange);
+      border-radius: 16px;
+      padding: 18px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 86vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .swatch-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    .swatch-btn {
+      border: 1.5px solid rgba(241,229,161,0.4);
+      background: rgba(255,255,255,0.08);
+      color: var(--parchment);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .swatch-btn.active { background: var(--orange); color: var(--ink); border-color: var(--ink); font-weight: 800; }
+
+    .book-shelf-visual {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 6px;
+      background: #1b110c;
+      border: 3px solid #6b4125;
+      border-radius: 10px;
+      padding: 12px 10px 8px;
+      min-height: 110px;
+    }
+    .book-spine {
+      padding: 6px 8px;
+      border-radius: 4px 4px 2px 2px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--parchment);
+      border: 1px solid rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--burgundy);
+      color: var(--parchment);
+      border: 2px solid var(--parchment);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      z-index: 80;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--burgundy-dark);
+      border-top: 2px solid var(--parchment);
+      z-index: 50;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding: 6px 8px;
+      gap: 6px;
+    }
+    .mobile-nav button {
+      background: rgba(255,255,255,0.1);
+      color: var(--parchment);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .mobile-nav button.active { background: var(--orange); color: var(--ink); }
+
+    @media (max-width: 980px) {
+      .dash-split { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .app-shell { padding: 10px 10px 68px; }
+      .side-pills { display: none; }
+      .main-board { padding: 14px; }
+      .mobile-nav { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="hidden">تم الحفظ!</div>
+
+  <div class="app-shell">
+    <!-- Floating Pill Tabs (RTL right side) -->
+    <nav class="side-pills" aria-label="التنقل الرئيسي">
+      <button class="pill-tab active" data-tab="home" onclick="switchTab('home')">الرئيسية</button>
+      <button class="pill-tab" data-tab="study" onclick="switchTab('study')">الدراسة</button>
+      <button class="pill-tab" data-tab="habits" onclick="switchTab('habits')">العادات</button>
+      <button class="pill-tab" data-tab="deen" onclick="switchTab('deen')">الدين</button>
+      <button class="pill-tab" data-tab="goals" onclick="switchTab('goals')">الأهداف | الرؤية</button>
+      <button class="pill-tab" data-tab="squares" onclick="switchTab('squares')">مربعات ٢٠٢٧</button>
+    </nav>
+
+    <!-- Main Green Board -->
+    <main class="main-board">
+      <div class="topbar">
+        <div class="row" style="flex-wrap:wrap;">
+          <span class="clock-pill" id="live-clock">جاري تحميل توقيت النجف...</span>
+          <span class="clock-pill" style="background:rgba(139,38,38,0.65);">إصدار ٢٠٢٧ — النجف الأشرف</span>
+        </div>
+        <div class="row">
+          <button class="btn btn-dark btn-sm" onclick="openModal('settings-modal')">⚙ الشخصية</button>
+          <button class="btn btn-dark btn-sm" onclick="exportBackup()">⬇ نسخ احتياطي</button>
+          <label class="btn btn-dark btn-sm" style="cursor:pointer;">⬆ استعادة<input type="file" accept=".json" onchange="importBackup(event)" style="display:none;" /></label>
+          <button class="btn btn-orange btn-sm" onclick="openModal('closet-modal')">👕 الخزانة</button>
+        </div>
+      </div>
+
+      <!-- ==================== TAB: HOME ==================== -->
+      <section id="tab-home" class="tab-panel">
+        <div class="dash-split">
+          <!-- Right Column (Main content in RTL) -->
+          <div class="stack" style="gap:12px;">
+            <div class="welcome-banner">
+              <div class="welcome-top">
+                <div>
+                  <h1 class="title-display">أهلاً بك، العميل حسن</h1>
+                  <div class="welcome-sub">مستعد للانطلاق وتحقيق أهداف ٢٠٢٧.</div>
+                </div>
+                <div class="clock-pill" id="sky-label" style="font-size:11px;">سماء الليل</div>
+              </div>
+              <div class="sky-wrap">
+                <svg id="sky-svg" viewBox="0 0 600 120" preserveAspectRatio="none" style="width:100%;height:100%;display:block;">
+                  <defs>
+                    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#141838"/>
+                      <stop offset="100%" stop-color="#3c2a4d"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="600" height="120" fill="url(#skyGrad)"/>
+                  <g id="sky-stars">
+                    <circle cx="60" cy="22" r="1.4" fill="#fff7c2"/>
+                    <circle cx="140" cy="34" r="1.1" fill="#fff7c2"/>
+                    <circle cx="230" cy="18" r="1.6" fill="#fff7c2"/>
+                    <circle cx="340" cy="26" r="1.2" fill="#fff7c2"/>
+                    <circle cx="460" cy="19" r="1.5" fill="#fff7c2"/>
+                    <circle cx="535" cy="32" r="1.2" fill="#fff7c2"/>
+                  </g>
+                  <circle id="sky-orb" cx="465" cy="38" r="18" fill="#F1E5A1"/>
+                  <path d="M0,120 L0,82 L95,46 L190,85 L310,38 L420,82 L515,48 L600,76 L600,120 Z" fill="#2f2438" opacity="0.88"/>
+                  <path d="M0,120 L0,96 L120,68 L235,98 L360,64 L485,95 L600,72 L600,120 Z" fill="#1e2a17"/>
+                </svg>
+                <div class="sky-controls">
+                  <button class="sky-chip" onclick="setSkyOverride('rise')">شروق</button>
+                  <button class="sky-chip" onclick="setSkyOverride('day')">نهار</button>
+                  <button class="sky-chip" onclick="setSkyOverride('set')">غروب</button>
+                  <button class="sky-chip" onclick="setSkyOverride('night')">ليل</button>
+                  <button class="sky-chip active" onclick="setSkyOverride('auto')">تلقائي</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quote of the Day -->
+            <div class="card card-burgundy">
+              <div class="row-between">
+                <span class="card-title">حكمة اليوم</span>
+                <button class="btn btn-dark btn-sm" onclick="nextQuote()">التالي</button>
+              </div>
+              <p id="daily-quote" style="font-size:13px;font-style:italic;line-height:1.6;"></p>
+            </div>
+
+            <!-- Habits Preview + To-Do List -->
+            <div class="grid-2">
+              <div class="card">
+                <div class="row-between">
+                  <span class="card-title">عادات اليوم</span>
+                  <button class="btn btn-dark btn-sm" onclick="switchTab('habits')">عرض الكل</button>
+                </div>
+                <div id="home-habits" class="stack" style="gap:6px;"></div>
+              </div>
+
+              <div class="card">
+                <div class="row-between">
+                  <span class="card-title">قائمة المهام</span>
+                </div>
+                <form onsubmit="addTodo(event)" class="row">
+                  <input id="todo-input" type="text" placeholder="أضف مهمة..." style="flex:1;" />
+                  <button class="btn btn-orange btn-sm" type="submit">+</button>
+                </form>
+                <div id="todo-list" class="stack" style="gap:6px;"></div>
+              </div>
+            </div>
+
+            <!-- Daily Routine (4x4h Balance) -->
+            <div class="card">
+              <div class="row-between">
+                <span class="card-title">الروتين اليومي (توازن ٤×٤ ساعات)</span>
+                <span id="routine-summary" style="font-size:11px;font-weight:800;color:var(--parchment);">0 / 16 ساعة</span>
+              </div>
+              <div class="prog-track"><div id="routine-prog" class="prog-fill" style="width:0%;"></div></div>
+              <div id="routine-list" class="grid-2" style="gap:8px;margin-top:4px;"></div>
+              <div style="font-size:10.5px;opacity:0.8;">+ ٨ ساعات نوم مريح لإكمال ٢٤ ساعة. عند إكمال <strong>٤ ساعات عبادة</strong> ينتقل حسن إلى سجادة الصلاة.</div>
+            </div>
+
+            <!-- Calendar & Timeline -->
+            <div class="card">
+              <div class="row-between" style="flex-wrap:wrap;">
+                <span class="card-title" id="cal-title">ديسمبر ٢٠٢٦</span>
+                <div class="row">
+                  <button class="btn btn-dark btn-sm" onclick="shiftMonth(-1)">›</button>
+                  <button class="btn btn-dark btn-sm" onclick="shiftMonth(1)">‹</button>
+                  <button class="btn btn-orange btn-sm" id="cal-toggle-btn" onclick="toggleCalMode()">الجدول الزمني</button>
+                </div>
+              </div>
+              <div id="cal-grid-wrap"></div>
+              <div id="cal-timeline-wrap" class="hidden stack" style="gap:6px;"></div>
+              <form onsubmit="addCalEvent(event)" class="row" style="flex-wrap:wrap;margin-top:4px;">
+                <input id="ev-date" type="date" style="width:136px;" required />
+                <input id="ev-title" type="text" placeholder="عنوان الحدث (مثال: مراجعة امتحان)" style="flex:1;min-width:140px;" required />
+                <button class="btn btn-orange btn-sm" type="submit">إضافة</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Left Column: Scalloped Studio Ghibli Agent Quarters (Boy Version) -->
+          <div class="room-frame">
+            <div class="row-between" style="margin-bottom:6px;">
+              <strong class="title-display" style="font-size:16px;color:var(--ink);">غرفة العميل حسن</strong>
+              <span id="room-state-badge" style="font-size:10px;font-weight:800;background:var(--burgundy);color:var(--parchment);padding:2px 8px;border-radius:999px;">واقف</span>
+            </div>
+
+            <div class="room-stage" id="room-stage">
+              <div class="room-hint">اسحب للإمالة • اضغط على الخزانة / الكتب / السرير / المكتب</div>
+              <div id="room-tilt">
+                <svg class="room-svg" viewBox="0 0 460 360" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#6b2b29"/>
+                      <stop offset="100%" stop-color="#4e1d1c"/>
+                    </linearGradient>
+                    <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#7c4e2e"/>
+                      <stop offset="100%" stop-color="#53321b"/>
+                    </linearGradient>
+                    <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#ffe08a" stop-opacity="0.55"/>
+                      <stop offset="100%" stop-color="#ffe08a" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+
+                  <rect x="0" y="0" width="460" height="232" fill="url(#wallGrad)"/>
+                  <rect x="0" y="232" width="460" height="128" fill="url(#floorGrad)"/>
+                  <g stroke="#3f2412" stroke-width="1.2" opacity="0.55">
+                    <line x1="0" y1="260" x2="460" y2="260"/>
+                    <line x1="0" y1="292" x2="460" y2="292"/>
+                    <line x1="0" y1="326" x2="460" y2="326"/>
+                    <line x1="90" y1="232" x2="55" y2="360"/>
+                    <line x1="230" y1="232" x2="230" y2="360"/>
+                    <line x1="370" y1="232" x2="405" y2="360"/>
+                  </g>
+                  <rect x="0" y="224" width="460" height="10" fill="#3b2016"/>
+
+                  <!-- Window -->
+                  <g id="room-window">
+                    <path d="M180,192 L180,98 A50,50 0 0,1 280,98 L280,192 Z" fill="#1e2749" stroke="#2c1912" stroke-width="7"/>
+                    <circle cx="242" cy="96" r="14" fill="#F1E5A1"/>
+                    <circle cx="204" cy="108" r="1.4" fill="#fff7c2"/>
+                    <circle cx="256" cy="130" r="1.2" fill="#fff7c2"/>
+                    <line x1="230" y1="48" x2="230" y2="192" stroke="#2c1912" stroke-width="4"/>
+                    <line x1="180" y1="128" x2="280" y2="128" stroke="#2c1912" stroke-width="4"/>
+                    <path d="M174,56 Q198,104 176,196 L160,196 L164,56 Z" fill="#8B2626"/>
+                    <path d="M286,56 Q262,104 284,196 L300,196 L296,56 Z" fill="#8B2626"/>
+                    <rect x="168" y="190" width="124" height="9" rx="3" fill="#462819"/>
+                  </g>
+
+                  <!-- Closet -->
+                  <g id="hotspot-closet" class="room-hotspot" onclick="openModal('closet-modal')">
+                    <rect x="14" y="66" width="96" height="184" rx="5" fill="#5c331e" stroke="#2b160c" stroke-width="3"/>
+                    <rect x="22" y="76" width="38" height="162" rx="3" fill="#703e25" stroke="#2b160c" stroke-width="2"/>
+                    <rect x="64" y="76" width="38" height="162" rx="3" fill="#703e25" stroke="#2b160c" stroke-width="2"/>
+                    <circle cx="55" cy="158" r="3.5" fill="#F1E5A1"/>
+                    <circle cx="69" cy="158" r="3.5" fill="#F1E5A1"/>
+                    <rect x="26" y="54" width="72" height="12" rx="3" fill="#3f2112"/>
+                    <text x="62" y="63" text-anchor="middle" font-size="7.5" fill="#F1E5A1" font-weight="bold">الخزانة</text>
+                  </g>
+
+                  <!-- Bookshelf -->
+                  <g id="hotspot-bookshelf" class="room-hotspot" onclick="openModal('bookshelf-modal')">
+                    <rect x="330" y="58" width="112" height="174" rx="4" fill="#4b2917" stroke="#241209" stroke-width="3"/>
+                    <rect x="338" y="96" width="96" height="6" fill="#2c170c"/>
+                    <rect x="338" y="138" width="96" height="6" fill="#2c170c"/>
+                    <rect x="338" y="180" width="96" height="6" fill="#2c170c"/>
+                    <rect x="342" y="68" width="10" height="28" fill="#8B2626"/>
+                    <rect x="354" y="72" width="11" height="24" fill="#486C2F"/>
+                    <rect x="368" y="66" width="10" height="30" fill="#EF6905"/>
+                    <rect x="382" y="74" width="12" height="22" fill="#F1E5A1"/>
+                    <rect x="346" y="110" width="11" height="28" fill="#3c6e71"/>
+                    <rect x="360" y="114" width="10" height="24" fill="#8B2626"/>
+                    <rect x="374" y="108" width="12" height="30" fill="#F1E5A1"/>
+                    <rect x="392" y="116" width="10" height="22" fill="#EF6905"/>
+                    <rect x="344" y="152" width="12" height="28" fill="#6b3e26"/>
+                    <rect x="360" y="150" width="10" height="30" fill="#486C2F"/>
+                    <rect x="375" y="156" width="11" height="24" fill="#8B2626"/>
+                    <text x="386" y="53" text-anchor="middle" font-size="7.5" fill="#F1E5A1" font-weight="bold">المكتبة</text>
+                  </g>
+
+                  <!-- Prayer Mat -->
+                  <g id="hotspot-prayer" class="room-hotspot" onclick="toggleRoomState('praying')">
+                    <polygon points="18,342 122,342 138,274 36,274" fill="#486C2F" stroke="#F1E5A1" stroke-width="2"/>
+                    <polygon points="34,332 108,332 120,284 48,284" fill="none" stroke="#F1E5A1" stroke-width="1.2" opacity="0.7"/>
+                    <path d="M68,298 Q78,284 88,298 L88,314 L68,314 Z" fill="#8B2626" opacity="0.8"/>
+                    <text x="76" y="352" text-anchor="middle" font-size="7.5" fill="#F1E5A1" font-weight="bold">سجادة الصلاة</text>
+                  </g>
+
+                  <!-- Bed -->
+                  <g id="hotspot-bed" class="room-hotspot" onclick="toggleRoomState('sleeping')">
+                    <rect x="148" y="216" width="110" height="50" rx="6" fill="#472716" stroke="#241209" stroke-width="2.5"/>
+                    <rect x="144" y="252" width="118" height="72" rx="6" fill="#3e2112" stroke="#241209" stroke-width="2.5"/>
+                    <rect x="160" y="246" width="86" height="22" rx="8" fill="#faf3c8"/>
+                    <g id="bed-sleeper" class="hidden">
+                      <circle cx="203" cy="259" r="10.5" fill="#e0b392"/>
+                      <path d="M192,256 Q203,245 214,256 Q208,248 198,248 Z" fill="#2c1b12"/>
+                      <path d="M196,260 Q199,263 201,260" stroke="#3b2012" stroke-width="1.5" fill="none"/>
+                      <path d="M205,260 Q208,263 210,260" stroke="#3b2012" stroke-width="1.5" fill="none"/>
+                      <text class="zzz" x="218" y="242" font-size="11">Z</text>
+                      <text class="zzz" x="228" y="228" font-size="9" style="animation-delay:0.8s;">z</text>
+                    </g>
+                    <rect x="148" y="268" width="110" height="52" rx="5" fill="#8B2626" stroke="#5a1515" stroke-width="2"/>
+                    <rect x="148" y="268" width="110" height="10" rx="3" fill="#F1E5A1"/>
+                    <text x="203" y="335" text-anchor="middle" font-size="7.5" fill="#F1E5A1" font-weight="bold">السرير (نوم)</text>
+                  </g>
+
+                  <!-- Desk & Chair -->
+                  <g id="hotspot-desk" class="room-hotspot" onclick="toggleRoomState('reading')">
+                    <rect x="292" y="236" width="144" height="18" rx="3" fill="#6b3d22" stroke="#241209" stroke-width="2.5"/>
+                    <rect x="298" y="254" width="12" height="54" fill="#4a2916"/>
+                    <rect x="418" y="254" width="12" height="54" fill="#4a2916"/>
+                    <polygon points="344,234 386,234 392,244 338,244" fill="#faf3c8" stroke="#5c3d2e" stroke-width="1.2"/>
+                    <line x1="365" y1="234" x2="365" y2="244" stroke="#8B2626" stroke-width="1.2"/>
+                    <rect x="404" y="228" width="18" height="8" rx="2" fill="#2b1b12"/>
+                    <line x1="413" y1="228" x2="413" y2="206" stroke="#2b1b12" stroke-width="3"/>
+                    <polygon points="400,206 426,206 420,192 406,192" fill="#EF6905"/>
+                    <circle cx="413" cy="212" r="38" fill="url(#lanternGlow)"/>
+                    <rect x="336" y="276" width="58" height="10" rx="3" fill="#7c4727" stroke="#241209" stroke-width="2"/>
+                    <rect x="342" y="286" width="8" height="34" fill="#4a2916"/>
+                    <rect x="380" y="286" width="8" height="34" fill="#4a2916"/>
+
+                    <!-- Seated Boy (Back View) -->
+                    <g id="desk-sitter" class="hidden">
+                      <rect id="sitter-leg-l" x="348" y="284" width="12" height="30" rx="4" fill="#2d4c73"/>
+                      <rect id="sitter-leg-r" x="370" y="284" width="12" height="30" rx="4" fill="#2d4c73"/>
+                      <path id="sitter-top" d="M340,248 Q365,241 390,248 L385,284 L345,284 Z" fill="#EF6905" stroke="#241209" stroke-width="1.5"/>
+                      <!-- Short hair back -->
+                      <circle id="sitter-hair" cx="365" cy="228" r="15" fill="#2c1b12"/>
+                    </g>
+                    <text x="364" y="335" text-anchor="middle" font-size="7.5" fill="#F1E5A1" font-weight="bold">المكتب والدراسة</text>
+                  </g>
+
+                  <!-- Standing Boy Character (Hassan) -->
+                  <g id="ghibli-character" transform="translate(230, 210) scale(0.95)">
+                    <ellipse cx="0" cy="68" rx="19" ry="6" fill="rgba(0,0,0,0.38)"/>
+                    <!-- Short Hair Back -->
+                    <circle id="char-hair-back" cx="0" cy="-5" r="13.5" fill="#2c1b12"/>
+                    <!-- Trousers -->
+                    <rect id="char-leg-l" x="-11" y="36" width="9.5" height="29" rx="4" fill="#2d4c73"/>
+                    <rect id="char-leg-r" x="1.5" y="36" width="9.5" height="29" rx="4" fill="#2d4c73"/>
+                    <!-- Shirt / Sweater -->
+                    <path id="char-top" d="M-17,12 Q0,8 17,12 L14,38 L-14,38 Z" fill="#EF6905" stroke="#241209" stroke-width="1.2"/>
+                    <!-- Arms -->
+                    <rect id="char-arm-l" x="-22" y="14" width="6.5" height="21" rx="3" fill="#EF6905"/>
+                    <rect id="char-arm-r" x="15.5" y="14" width="6.5" height="21" rx="3" fill="#EF6905"/>
+                    <!-- Face -->
+                    <circle id="char-face" cx="0" cy="-2" r="12" fill="#e0b392"/>
+                    <!-- Eyes -->
+                    <circle cx="-4.5" cy="-2" r="1.8" fill="#241209"/>
+                    <circle cx="4.5" cy="-2" r="1.8" fill="#241209"/>
+                    <circle cx="-4" cy="-2.6" r="0.6" fill="#fff"/>
+                    <circle cx="5" cy="-2.6" r="0.6" fill="#fff"/>
+                    <path d="M-3,3.5 Q0,6 3,3.5" stroke="#8B2626" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+                    <!-- Short Boy Hair Top -->
+                    <path id="char-hair-top" d="M-13,-5 Q-6,-17 2,-15 Q10,-16 13,-5 Q7,-9 0,-9 Q-7,-9 -13,-5 Z" fill="#2c1b12"/>
+                    <!-- Prayer Kufi / Taqiyah (shown only on prayer mat) -->
+                    <path id="char-kufi" class="hidden" d="M-11.5,-7 Q0,-20 11.5,-7 Z" fill="#faf3c8" stroke="#cfc38e" stroke-width="1.2"/>
+                  </g>
+
+                  <circle class="mote" cx="120" cy="110" r="2" fill="#fff7c2"/>
+                  <circle class="mote" cx="220" cy="150" r="1.7" fill="#fff7c2" style="animation-delay:1.2s;"/>
+                  <circle class="mote" cx="315" cy="95" r="2.2" fill="#fff7c2" style="animation-delay:2.1s;"/>
+                  <circle class="mote" cx="390" cy="175" r="1.6" fill="#fff7c2" style="animation-delay:0.6s;"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="room-actions">
+              <button class="btn btn-burgundy btn-sm" onclick="openModal('closet-modal')">👕 الخزانة</button>
+              <button class="btn btn-dark btn-sm" onclick="openModal('bookshelf-modal')">📚 الكتب</button>
+              <button class="btn btn-dark btn-sm" onclick="toggleRoomState('reading')">المكتب</button>
+              <button class="btn btn-dark btn-sm" onclick="toggleRoomState('sleeping')">السرير</button>
+              <button class="btn btn-dark btn-sm" onclick="toggleRoomState('praying')">الصلاة</button>
+              <button class="btn btn-dark btn-sm" onclick="toggleRoomState('idle')">وقوف</button>
+            </div>
+            <p style="font-size:10.5px;margin-top:6px;line-height:1.45;font-weight:600;">
+              يرتدي حسن ملابسه المختارة من الخزانة ويضع <strong>الطاقية عند الصلاة</strong> على السجادة.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB: STUDY (University of Kufa — Civil Engineering) ==================== -->
+      <section id="tab-study" class="tab-panel hidden stack">
+        <div class="row-between" style="flex-wrap:wrap;">
+          <div>
+            <h2 class="title-display" style="font-size:24px;">الهندسة المدنية — جامعة الكوفة</h2>
+            <p style="font-size:12px;opacity:0.86;">متابعة المواد الدراسية، مواعيد الامتحانات، مؤقت الدراسة ونصائح التفوق الهندسي.</p>
+          </div>
+          <div class="row">
+            <span id="study-timer-display" class="clock-pill" style="font-size:14px;">00:00:00</span>
+            <button class="btn btn-orange btn-sm" id="timer-toggle-btn" onclick="toggleStudyTimer()">ابدأ المؤقت</button>
+            <button class="btn btn-dark btn-sm" onclick="resetStudyTimer()">تصفير</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="row-between">
+              <span class="card-title">المواد الدراسية</span>
+            </div>
+            <form onsubmit="addUnit(event)" class="row">
+              <input id="unit-input" type="text" placeholder="أضف مادة جديدة..." style="flex:1;" />
+              <button class="btn btn-orange btn-sm" type="submit">إضافة</button>
+            </form>
+            <div id="study-units" class="stack" style="gap:6px;"></div>
+          </div>
+
+          <div class="card card-burgundy">
+            <span class="card-title">الامتحانات والمواعيد القادمة</span>
+            <form onsubmit="addExam(event)" class="row" style="flex-wrap:wrap;">
+              <input id="exam-name" type="text" placeholder="اسم الامتحان أو الواجب" style="flex:1;min-width:120px;" required />
+              <input id="exam-date" type="date" style="width:136px;" required />
+              <button class="btn btn-orange btn-sm" type="submit">+</button>
+            </form>
+            <div id="study-exams" class="stack" style="gap:6px;"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-title">نصائح للتفوق في الهندسة المدنية</span>
+            <ul style="padding-right:18px;font-size:12.5px;line-height:1.7;">
+              <li><strong>ارسم مخططات الجسم الحر (FBD):</strong> دائماً ابدأ بالرسم الدقيق قبل كتابة المعادلات.</li>
+              <li><strong>تدرّب على المسائل يومياً:</strong> فهم القوانين لا يكفي بدون حل مسائل متنوعة.</li>
+              <li><strong>راجع الوحدات:</strong> تأكد من توحيد وحدات القياس (SI) في كل خطوة حسابية.</li>
+              <li><strong>لخّص المفاهيم الرئيسية:</strong> اجمع قوانين كل فصل في ورقة مراجعة واحدة قبل الامتحان.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="card-title">روابط هندسية مفيدة</span>
+            <div class="row" style="flex-wrap:wrap;">
+              <a class="btn btn-dark btn-sm" target="_blank" href="https://www.uokufa.edu.iq">موقع جامعة الكوفة</a>
+              <a class="btn btn-dark btn-sm" target="_blank" href="https://www.engineeringtoolbox.com">Engineering ToolBox</a>
+              <a class="btn btn-dark btn-sm" target="_blank" href="https://www.youtube.com">شروحات يوتيوب الهندسية</a>
+              <a class="btn btn-dark btn-sm" target="_blank" href="https://scholar.google.com">Google Scholar</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB: HABITS ==================== -->
+      <section id="tab-habits" class="tab-panel hidden stack">
+        <div class="row-between" style="flex-wrap:wrap;">
+          <div>
+            <h2 class="title-display" style="font-size:24px;">متابعة العادات</h2>
+            <p style="font-size:12px;opacity:0.86;">تابع عاداتك اليومية عبر عرض الأسبوع أو الشهر أو السنة.</p>
+          </div>
+          <div class="row" style="flex-wrap:wrap;">
+            <button class="btn btn-orange btn-sm" onclick="setHabitView('week')">أسبوعي</button>
+            <button class="btn btn-dark btn-sm" onclick="setHabitView('month')">شهري</button>
+            <button class="btn btn-dark btn-sm" onclick="setHabitView('year')">سنوي</button>
+            <button class="btn btn-burgundy btn-sm" onclick="openModal('reset-habits-modal')">تصفير السجل</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <form onsubmit="addCustomHabit(event)" class="row" style="flex-wrap:wrap;">
+            <input id="new-habit-name" type="text" placeholder="أضف عادة جديدة..." style="flex:1;min-width:160px;" required />
+            <label style="font-size:11px;display:flex;align-items:center;gap:4px;">
+              <input id="new-habit-deen" type="checkbox" /> عادة دينية (سجادة الصلاة)
+            </label>
+            <button class="btn btn-orange btn-sm" type="submit">إضافة عادة</button>
+          </form>
+        </div>
+
+        <div class="card habit-table-wrap" id="habits-matrix-wrap"></div>
+      </section>
+
+      <!-- ==================== TAB: DEEN ==================== -->
+      <section id="tab-deen" class="tab-panel hidden stack">
+        <div class="row-between" style="flex-wrap:wrap;">
+          <div>
+            <h2 class="title-display" style="font-size:24px;">الواحة الدينية</h2>
+            <p style="font-size:12px;opacity:0.86;">قصة اليوم من سيرة أهل البيت والأصحاب، آية قرآنية، وأعمال اليوم المستحبة.</p>
+          </div>
+          <div class="row">
+            <button class="btn btn-dark btn-sm" onclick="shiftDeenDay(-1)">› اليوم السابق</button>
+            <button class="btn btn-orange btn-sm" onclick="shiftDeenDay(0)">اليوم</button>
+            <button class="btn btn-dark btn-sm" onclick="shiftDeenDay(1)">اليوم التالي ‹</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card card-burgundy">
+            <div class="row-between">
+              <span class="card-title">قصة اليوم</span>
+              <button class="btn btn-orange btn-sm" onclick="saveCurrentStory()">حفظ القصة</button>
+            </div>
+            <strong id="deen-story-title" style="color:var(--parchment);font-size:14px;"></strong>
+            <p id="deen-story-body" style="font-size:12.5px;line-height:1.7;"></p>
+          </div>
+
+          <div class="card">
+            <span class="card-title">آية اليوم</span>
+            <p id="deen-verse-text" style="font-size:15px;line-height:1.7;"></p>
+            <span id="deen-verse-ref" style="font-size:11px;font-weight:800;color:var(--orange);"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row-between">
+            <span class="card-title" id="deen-amal-day">الأعمال المستحبة لليوم</span>
+            <label class="row" style="font-size:12px;cursor:pointer;">
+              <input id="deen-amal-check" type="checkbox" onchange="toggleAmalDone()" style="width:16px;height:16px;accent-color:var(--orange);" />
+              تم الإنجاز
+            </label>
+          </div>
+          <p id="deen-amal-text" style="font-size:13px;line-height:1.65;"></p>
+        </div>
+
+        <div class="card">
+          <span class="card-title">القصص المحفوظة</span>
+          <div id="saved-stories-list" class="stack" style="gap:6px;"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB: GOALS | VISION ==================== -->
+      <section id="tab-goals" class="tab-panel hidden stack">
+        <h2 class="title-display" style="font-size:24px;">أهداف ٢٠٢٧ ولوحة الرؤية</h2>
+
+        <div class="card">
+          <span class="card-title">أهدافي</span>
+          <form onsubmit="addGoal(event)" class="row">
+            <input id="goal-input" type="text" placeholder="أضف هدفك الجديد هنا..." style="flex:1;" required />
+            <button class="btn btn-orange btn-sm" type="submit">إضافة هدف</button>
+          </form>
+          <div id="goals-list" class="stack" style="gap:6px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="row-between" style="flex-wrap:wrap;">
+            <span class="card-title">لوحة الرؤية</span>
+            <label class="btn btn-orange btn-sm" style="cursor:pointer;">
+              + رفع صورة
+              <input type="file" accept="image/*" onchange="uploadVisionImg(event)" style="display:none;" />
+            </label>
+          </div>
+          <div id="vision-grid" class="vision-grid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB: 2027 YEAR IN SQUARES ==================== -->
+      <section id="tab-squares" class="tab-panel hidden stack">
+        <div class="row-between" style="flex-wrap:wrap;">
+          <div>
+            <h2 class="title-display" style="font-size:24px;">٢٠٢٧ — السنة في مربعات</h2>
+            <p id="squares-status" style="font-size:12px;opacity:0.88;">بانتظار بداية ١ يناير ٢٠٢٧ للبدء بالعد.</p>
+          </div>
+          <span id="squares-count-pill" class="clock-pill">0 / 365 يوم</span>
+        </div>
+        <div class="card">
+          <div id="squares-grid" class="squares-grid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Nav -->
+  <div class="mobile-nav">
+    <button class="active" data-tab="home" onclick="switchTab('home')">الرئيسية</button>
+    <button data-tab="study" onclick="switchTab('study')">الدراسة</button>
+    <button data-tab="habits" onclick="switchTab('habits')">العادات</button>
+    <button data-tab="deen" onclick="switchTab('deen')">الدين</button>
+    <button data-tab="goals" onclick="switchTab('goals')">الأهداف</button>
+    <button data-tab="squares" onclick="switchTab('squares')">٢٠٢٧</button>
+  </div>
+
+  <!-- CLOSET MODAL -->
+  <div id="closet-modal" class="modal-backdrop hidden">
+    <div class="modal-box stack">
+      <div class="row-between">
+        <h3 class="title-display" style="font-size:18px;">👕 خزانة حسن</h3>
+        <button class="btn btn-dark btn-sm" onclick="closeModal('closet-modal')">✕</button>
+      </div>
+      <div>
+        <strong style="font-size:12px;">لون القميص / الكنزة</strong>
+        <div id="top-swatches" class="swatch-grid" style="margin-top:6px;"></div>
+      </div>
+      <div>
+        <strong style="font-size:12px;">لون البنطال</strong>
+        <div id="bottom-swatches" class="swatch-grid" style="margin-top:6px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AVATAR SETTINGS MODAL -->
+  <div id="settings-modal" class="modal-backdrop hidden">
+    <div class="modal-box stack">
+      <div class="row-between">
+        <h3 class="title-display" style="font-size:18px;">⚙ إعدادات الشخصية</h3>
+        <button class="btn btn-dark btn-sm" onclick="closeModal('settings-modal')">✕</button>
+      </div>
+      <div>
+        <strong style="font-size:12px;">لون الشعر</strong>
+        <div id="hair-swatches" class="swatch-grid" style="margin-top:6px;"></div>
+      </div>
+      <div>
+        <strong style="font-size:12px;">لون البشرة</strong>
+        <div id="skin-swatches" class="swatch-grid" style="margin-top:6px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOKSHELF MODAL -->
+  <div id="bookshelf-modal" class="modal-backdrop hidden">
+    <div class="modal-box stack">
+      <div class="row-between">
+        <h3 class="title-display" style="font-size:18px;">📚 المكتبة التفاعلية</h3>
+        <button class="btn btn-dark btn-sm" onclick="closeModal('bookshelf-modal')">✕</button>
+      </div>
+      <div id="bookshelf-visual" class="book-shelf-visual"></div>
+      <form onsubmit="addBookManual(event)" class="row">
+        <input id="book-title" type="text" placeholder="اسم الكتاب أو المرجع" style="flex:1;" required />
+        <input id="book-author" type="text" placeholder="المؤلف" style="width:120px;" />
+        <button class="btn btn-orange btn-sm" type="submit">إضافة</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- RESET HABITS CONFIRM MODAL -->
+  <div id="reset-habits-modal" class="modal-backdrop hidden">
+    <div class="modal-box stack" style="max-width:360px;text-align:center;">
+      <h3 class="title-display" style="font-size:18px;">تصفير سجل العادات؟</h3>
+      <p style="font-size:12px;opacity:0.88;">سيؤدي هذا إلى مسح جميع المربعات المحددة والبدء من جديد بنسبة ٠٪.</p>
+      <div class="row" style="justify-content:center;">
+        <button class="btn btn-dark" onclick="closeModal('reset-habits-modal')">إلغاء</button>
+        <button class="btn btn-burgundy" onclick="confirmResetHabits()">نعم، صفّر السجل</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const KEY = 'agent_hassan_2027_v1';
+    const NAJAF_TZ = 'Asia/Baghdad';
+
+    const QUOTES = [
+      'الانضباط هو الاختيار بين ما تريده الآن وما تريده حقاً.',
+      'التحسينات اليومية الصغيرة هي مفتاح النتائج العظيمة على المدى الطويل.',
+      'لا تحتاج لرؤية كامل السلم، فقط اصعد الدرجة الأولى.',
+      'اجعل عام ٢٠٢٧ العام الذي تبني فيه عاداتك المستقبل الذي تتمناه.'
+    ];
+
+    const DEEN_STORIES = [
+      { title: 'الإمام علي (ع) واليتيم', body: 'كان الإمام علي (ع) في سكون الليل يحمل الخبز والتمر بنفسه إلى بيوت الأيتام والفقراء في الكوفة، دون أن يطلب منهم شيئاً، مخفياً هويته حتى استشهاده.' },
+      { title: 'السيدة فاطمة (ع) والإيثار', body: 'رغم حاجة أهل بيتها للطعام بعد ثلاثة أيام من الصيام، آثرت السيدة فاطمة (ع) المسكين واليتيم والأسير بما في بيتها ابتغاء وجه الله تعالى.' },
+      { title: 'سلمان الفارسي والبحث عن الحق', body: 'سافر سلمان عبر البلدان سنوات طويلة باحثاً عن الحق والهداية الحقيقية، ولم يرضَ بالراحة حتى وصل إلى المدينة المنورة ونال شرف الصحبة.' }
+    ];
+
+    const DEEN_VERSES = [
+      { text: 'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا', ref: 'سورة الشرح ٩٤:٥-٦' },
+      { text: 'وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ', ref: 'سورة الطلاق ٦٥:٣' },
+      { text: 'فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ', ref: 'سورة البقرة ٢:١٥٢' }
+    ];
+
+    const WEEKDAY_AMALS = [
+      'الأحد: قراءة سورة الملك، الصلاة على محمد وآل محمد ١٠٠ مرة، وشكر النعم.',
+      'الإثنين: دعاء الإمام علي (ع) ليوم الإثنين، الصيام لمن استطاع، والاستغفار ٥٠٠ مرة.',
+      'الثلاثاء: زيارة الإمام السجاد (ع) والتصدق ولو بالقليل.',
+      'الأربعاء: زيارة الإمام موسى الكاظم (ع) وسؤال الله الصبر والتوفيق.',
+      'الخميس: قراءة دعاء كميل، سورة يس، والصلاة على محمد وآل محمد ٥٠٠ مرة.',
+      'الجمعة: قراءة دعاء الندبة، سورة الكهف، والإكثار من الصلوات.',
+      'السبت: زيارة النبي الأكرم (ص) ومساعدة أحد أفراد العائلة.'
+    ];
+
+    const TOP_OPTIONS = [
+      { name: 'كنزة برتقالية', color: '#EF6905' },
+      { name: 'كنزة عنابية', color: '#8B2626' },
+      { name: 'كنزة خضراء', color: '#486C2F' },
+      { name: 'كنزة كريمية', color: '#F1E5A1' },
+      { name: 'كنزة كحلية', color: '#28334a' }
+    ];
+
+    const BOTTOM_OPTIONS = [
+      { name: 'جينز أزرق', color: '#2d4c73' },
+      { name: 'بنطال أسود', color: '#232328' },
+      { name: 'بنطال بيج', color: '#b59d78' },
+      { name: 'بنطال زيتي', color: '#4f5d3e' }
+    ];
+
+    const HAIR_COLORS = ['#2c1b12', '#120d0a', '#5a3319', '#7d4b26'];
+    const SKIN_TONES = ['#f1cfb4', '#e0b392', '#d6a17c', '#b57b52', '#8a5534'];
+
+    const DEFAULT_STATE = {
+      quoteIdx: 0,
+      skyMode: 'auto',
+      roomState: 'idle',
+      outfit: { top: '#EF6905', bottomIdx: 0 },
+      avatar: { hair: '#2c1b12', skin: '#e0b392' },
+      books: [],
+      habits: [
+        { id: 'h1', name: 'القرآن الكريم', deen: true },
+        { id: 'h2', name: 'زيارة عاشوراء', deen: true },
+        { id: 'h3', name: 'دعاء العهد', deen: true },
+        { id: 'h4', name: '٥٠٠ مرة استغفار', deen: true },
+        { id: 'h5', name: '٥٠٠ مرة صلوات', deen: true }
+      ],
+      habitLog: {},
+      todos: [],
+      routine: [
+        { id: 'r1', label: '٤ ساعات عبادة', hours: 0, done: false, deen: true },
+        { id: 'r2', label: '٤ ساعات دراسة / عمل', hours: 0, done: false },
+        { id: 'r3', label: '٤ ساعات عائلة', hours: 0, done: false },
+        { id: 'r4', label: '٤ ساعات لنفسي', hours: 0, done: false }
+      ],
+      events: [],
+      units: [
+        { name: 'ميكانيك هندسي (Engineering Mechanics)', progress: 0 },
+        { name: 'مقاومة المواد (Strength of Materials)', progress: 0 },
+        { name: 'تحليل الإنشاءات (Structural Analysis)', progress: 0 },
+        { name: 'الرياضيات الهندسية (Engineering Mathematics)', progress: 0 }
+      ],
+      exams: [],
+      savedStories: [],
+      amalDoneDays: {},
+      goals: [],
+      visionImages: [],
+      squares2027: {}
+    };
+
+    let state = loadState();
+    let calYear = 2026, calMonth = 11, calMode = 'grid';
+    let habitView = 'week';
+    let deenOffset = 0;
+    let toastTimer = null, timerInt = null, timerSecs = 0;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (raw) return { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...JSON.parse(raw) };
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+    function save() {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      if (id === 'closet-modal') renderCloset();
+      if (id === 'settings-modal') renderAvatarSettings();
+      if (id === 'bookshelf-modal') renderBookshelf();
+    }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function todayKey(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.pill-tab, .mobile-nav button').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+    }
+
+    /* Najaf Time Clock */
+    function getNajafHour() {
+      try {
+        return Number(new Intl.DateTimeFormat('en-GB', { timeZone: NAJAF_TZ, hour: '2-digit', hour12: false }).format(new Date()));
+      } catch (e) {
+        return new Date().getHours();
+      }
+    }
+    function tickClock() {
+      const d = new Date();
+      const dateStr = d.toLocaleDateString('ar-IQ', { timeZone: NAJAF_TZ, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+      const timeStr = d.toLocaleTimeString('ar-IQ', { timeZone: NAJAF_TZ, hour: '2-digit', minute: '2-digit' });
+      document.getElementById('live-clock').textContent = `النجف: ${dateStr} • ${timeStr}`;
+    }
+
+    function setSkyOverride(mode) { state.skyMode = mode; save(); applySky(); }
+    function applySky() {
+      const hr = getNajafHour();
+      let phase = state.skyMode;
+      if (phase === 'auto') phase = hr < 6 || hr >= 20 ? 'night' : hr < 9 ? 'rise' : hr < 17 ? 'day' : 'set';
+      const grad = document.querySelector('#skyGrad');
+      const orb = document.getElementById('sky-orb');
+      const stars = document.getElementById('sky-stars');
+      const lbl = document.getElementById('sky-label');
+      const stops = {
+        rise: ['#f4a261', '#e76f51', '#ffd166', '300', '56', 0, 'شروق'],
+        day: ['#5fa8d3', '#cae9ff', '#ffe066', '420', '28', 0, 'نهار'],
+        set: ['#7b2cbf', '#ef6905', '#ffb703', '165', '60', 0.35, 'غروب'],
+        night: ['#141838', '#3c2a4d', '#F1E5A1', '465', '38', 1, 'سماء الليل']
+      }[phase];
+      grad.children[0].setAttribute('stop-color', stops[0]);
+      grad.children[1].setAttribute('stop-color', stops[1]);
+      orb.setAttribute('fill', stops[2]);
+      orb.setAttribute('cx', stops[3]);
+      orb.setAttribute('cy', stops[4]);
+      stars.style.opacity = stops[5];
+      lbl.textContent = stops[6];
+      const mapLbl = { rise: 'شروق', day: 'نهار', set: 'غروب', night: 'ليل', auto: 'تلقائي' };
+      document.querySelectorAll('.sky-chip').forEach(c => {
+        c.classList.toggle('active', c.textContent === mapLbl[state.skyMode]);
+      });
+    }
+
+    /* 3D Tilt */
+    (function initRoomTilt() {
+      let dragging = false, rx = 0, ry = 0, sx = 0, sy = 0;
+      document.addEventListener('pointerdown', e => {
+        if (!e.target.closest('#room-stage')) return;
+        dragging = true; sx = e.clientX; sy = e.clientY;
+      });
+      document.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        ry = Math.max(-14, Math.min(14, ry + (e.clientX - sx) * 0.14));
+        rx = Math.max(-10, Math.min(10, rx - (e.clientY - sy) * 0.14));
+        sx = e.clientX; sy = e.clientY;
+        const t = document.getElementById('room-tilt');
+        if (t) t.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+      });
+      document.addEventListener('pointerup', () => { dragging = false; });
+    })();
+
+    /* Boy Character Controls */
+    function toggleRoomState(target) {
+      state.roomState = state.roomState === target ? 'idle' : target;
+      save(); applyCharacter();
+    }
+    function applyCharacter() {
+      const charG = document.getElementById('ghibli-character');
+      const kufi = document.getElementById('char-kufi');
+      const sleeper = document.getElementById('bed-sleeper');
+      const sitter = document.getElementById('desk-sitter');
+      const badge = document.getElementById('room-state-badge');
+      const bottom = BOTTOM_OPTIONS[state.outfit.bottomIdx] || BOTTOM_OPTIONS[0];
+
+      document.getElementById('char-top').setAttribute('fill', state.outfit.top);
+      document.getElementById('char-arm-l').setAttribute('fill', state.outfit.top);
+      document.getElementById('char-arm-r').setAttribute('fill', state.outfit.top);
+      document.getElementById('char-leg-l').setAttribute('fill', bottom.color);
+      document.getElementById('char-leg-r').setAttribute('fill', bottom.color);
+      document.getElementById('sitter-top').setAttribute('fill', state.outfit.top);
+      document.getElementById('sitter-leg-l').setAttribute('fill', bottom.color);
+      document.getElementById('sitter-leg-r').setAttribute('fill', bottom.color);
+
+      document.getElementById('char-hair-back').setAttribute('fill', state.avatar.hair);
+      document.getElementById('char-hair-top').setAttribute('fill', state.avatar.hair);
+      document.getElementById('sitter-hair').setAttribute('fill', state.avatar.hair);
+      document.getElementById('char-face').setAttribute('fill', state.avatar.skin);
+
+      sleeper.classList.add('hidden');
+      sitter.classList.add('hidden');
+      kufi.classList.add('hidden');
+      charG.classList.remove('hidden');
+
+      if (state.roomState === 'sleeping') {
+        charG.classList.add('hidden');
+        sleeper.classList.remove('hidden');
+        badge.textContent = 'نائم';
+      } else if (state.roomState === 'reading') {
+        charG.classList.add('hidden');
+        sitter.classList.remove('hidden');
+        badge.textContent = 'يدرس';
+      } else if (state.roomState === 'praying') {
+        charG.setAttribute('transform', 'translate(78, 250) scale(0.92)');
+        kufi.classList.remove('hidden');
+        badge.textContent = 'على السجادة';
+      } else {
+        charG.setAttribute('transform', 'translate(230, 210) scale(0.95)');
+        badge.textContent = 'واقف';
+      }
+    }
+
+    function renderCloset() {
+      document.getElementById('top-swatches').innerHTML = TOP_OPTIONS.map(t =>
+        `<button class="swatch-btn ${state.outfit.top === t.color ? 'active' : ''}" onclick="state.outfit.top='${t.color}';save();applyCharacter();renderCloset();">${t.name}</button>`
+      ).join('');
+      document.getElementById('bottom-swatches').innerHTML = BOTTOM_OPTIONS.map((b, i) =>
+        `<button class="swatch-btn ${state.outfit.bottomIdx === i ? 'active' : ''}" onclick="state.outfit.bottomIdx=${i};save();applyCharacter();renderCloset();">${b.name}</button>`
+      ).join('');
+    }
+    function renderAvatarSettings() {
+      document.getElementById('hair-swatches').innerHTML = HAIR_COLORS.map(c =>
+        `<button class="swatch-btn ${state.avatar.hair === c ? 'active' : ''}" onclick="state.avatar.hair='${c}';save();applyCharacter();renderAvatarSettings();"><span style="display:inline-block;width:14px;height:14px;background:${c};border-radius:50%;vertical-align:middle;"></span></button>`
+      ).join('');
+      document.getElementById('skin-swatches').innerHTML = SKIN_TONES.map(c =>
+        `<button class="swatch-btn ${state.avatar.skin === c ? 'active' : ''}" onclick="state.avatar.skin='${c}';save();applyCharacter();renderAvatarSettings();"><span style="display:inline-block;width:14px;height:14px;background:${c};border-radius:50%;vertical-align:middle;"></span></button>`
+      ).join('');
+    }
+
+    function renderBookshelf() {
+      const box = document.getElementById('bookshelf-visual');
+      if (!state.books.length) {
+        box.innerHTML = '<span style="font-size:12px;opacity:0.75;">لا توجد كتب بعد — أضف كتاباً أو مرجعاً هندسياً!</span>';
+        return;
+      }
+      const colors = ['#8B2626', '#486C2F', '#c95200', '#3d5a80', '#6d4c41'];
+      box.innerHTML = state.books.map((b, i) =>
+        `<div class="book-spine" style="background:${colors[i % colors.length]};">
+          <span>${b.title}${b.author ? ' — ' + b.author : ''}</span>
+          <button onclick="state.books.splice(${i},1);save();renderBookshelf();" style="background:none;border:none;color:#fff;cursor:pointer;font-size:11px;">✕</button>
+        </div>`
+      ).join('');
+    }
+    function addBookManual(e) {
+      e.preventDefault();
+      const t = document.getElementById('book-title').value.trim();
+      const a = document.getElementById('book-author').value.trim();
+      if (!t) return;
+      state.books.push({ title: t, author: a });
+      document.getElementById('book-title').value = '';
+      document.getElementById('book-author').value = '';
+      save(); renderBookshelf(); toast('تمت إضافة الكتاب!');
+    }
+
+    function renderQuote() { document.getElementById('daily-quote').textContent = `"${QUOTES[state.quoteIdx % QUOTES.length]}"`; }
+    function nextQuote() { state.quoteIdx = (state.quoteIdx + 1) % QUOTES.length; save(); renderQuote(); }
+
+    /* Habits */
+    function isHabitDone(hid, dateStr) { return !!(state.habitLog[hid] && state.habitLog[hid][dateStr]); }
+    function toggleHabitDay(hid, dateStr) {
+      if (!state.habitLog[hid]) state.habitLog[hid] = {};
+      state.habitLog[hid][dateStr] = !state.habitLog[hid][dateStr];
+      const h = state.habits.find(x => x.id === hid);
+      if (state.habitLog[hid][dateStr] && h && h.deen) {
+        state.roomState = 'praying'; toast('ما شاء الله! انتقل حسن إلى سجادة الصلاة.');
+      }
+      save(); renderHabits(); applyCharacter();
+    }
+    function setHabitView(v) { habitView = v; renderHabits(); }
+    function addCustomHabit(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-habit-name').value.trim();
+      const deen = document.getElementById('new-habit-deen').checked;
+      if (!name) return;
+      state.habits.push({ id: 'h_' + Date.now(), name, deen });
+      document.getElementById('new-habit-name').value = '';
+      document.getElementById('new-habit-deen').checked = false;
+      save(); renderHabits(); toast('تمت إضافة العادة!');
+    }
+    function confirmResetHabits() {
+      state.habitLog = {};
+      save(); renderHabits(); closeModal('reset-habits-modal');
+      toast('تم تصفير سجل العادات');
+    }
+    function renderHabits() {
+      const today = todayKey(0);
+      document.getElementById('home-habits').innerHTML = state.habits.map(h => {
+        const d = isHabitDone(h.id, today);
+        return `<label class="check-row"><input type="checkbox" ${d ? 'checked' : ''} onchange="toggleHabitDay('${h.id}','${today}')"/><span class="${d ? 'done-text' : ''}">${h.name}</span></label>`;
+      }).join('');
+
+      const wrap = document.getElementById('habits-matrix-wrap');
+      if (habitView === 'week') {
+        const days = Array.from({ length: 7 }, (_, i) => {
+          const dt = new Date(); dt.setDate(dt.getDate() - (6 - i));
+          return { key: dt.toISOString().slice(0, 10), lbl: dt.toLocaleDateString('ar-IQ', { weekday: 'short' }) };
+        });
+        wrap.innerHTML = `<table class="habit-table"><thead><tr><th>العادة</th>${days.map(d => `<th>${d.lbl}</th>`).join('')}</tr></thead><tbody>` +
+          state.habits.map(h => `<tr><td>${h.name}</td>${days.map(d => {
+            const c = isHabitDone(h.id, d.key);
+            return `<td><span class="mini-box ${c ? 'checked' : ''}" onclick="toggleHabitDay('${h.id}','${d.key}')">${c ? '✓' : ''}</span></td>`;
+          }).join('')}</tr>`).join('') + '</tbody></table>';
+      } else if (habitView === 'month') {
+        const now = new Date(), total = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+        const ym = now.toISOString().slice(0, 7);
+        wrap.innerHTML = state.habits.map(h => {
+          let cnt = 0;
+          for (let i = 1; i <= total; i++) {
+            const k = `${ym}-${String(i).padStart(2, '0')}`;
+            if (isHabitDone(h.id, k)) cnt++;
+          }
+          const pct = Math.round((cnt / total) * 100);
+          return `<div class="stack" style="gap:4px;"><div class="row-between" style="font-size:12px;"><span>${h.name}</span><strong>${cnt}/${total} (${pct}%)</strong></div><div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div></div>`;
+        }).join('');
+      } else {
+        wrap.innerHTML = state.habits.map(h => {
+          const log = state.habitLog[h.id] || {};
+          const cnt = Object.values(log).filter(Boolean).length;
+          const pct = Math.min(100, Math.round((cnt / 365) * 100));
+          return `<div class="stack" style="gap:4px;"><div class="row-between" style="font-size:12px;"><span>${h.name}</span><strong>${cnt}/365 يوم (${pct}%)</strong></div><div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div></div>`;
+        }).join('');
+      }
+    }
+
+    function addTodo(e) {
+      e.preventDefault();
+      const inp = document.getElementById('todo-input');
+      if (!inp.value.trim()) return;
+      state.todos.push({ text: inp.value.trim(), done: false });
+      inp.value = '';
+      save(); renderTodos();
+    }
+    function renderTodos() {
+      const el = document.getElementById('todo-list');
+      if (!state.todos.length) { el.innerHTML = '<div style="font-size:11.5px;opacity:0.7;">لا توجد مهام بعد.</div>'; return; }
+      el.innerHTML = state.todos.map((t, i) =>
+        `<div class="row-between check-row">
+          <label class="row" style="flex:1;"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="state.todos[${i}].done=!state.todos[${i}].done;save();renderTodos();"/><span class="${t.done ? 'done-text' : ''}">${t.text}</span></label>
+          <button onclick="state.todos.splice(${i},1);save();renderTodos();" style="background:none;border:none;color:var(--parchment);cursor:pointer;font-size:11px;">✕</button>
+        </div>`
+      ).join('');
+    }
+
+    function toggleRoutine(i) {
+      state.routine[i].done = !state.routine[i].done;
+      if (state.routine[i].done && state.routine[i].hours < 4) state.routine[i].hours = 4;
+      if (state.routine[i].done && state.routine[i].deen) { state.roomState = 'praying'; applyCharacter(); toast('تم إكمال ٤ ساعات عبادة — سجادة الصلاة!'); }
+      save(); renderRoutine();
+    }
+    function setRoutineHours(i, val) {
+      state.routine[i].hours = Number(val);
+      state.routine[i].done = state.routine[i].hours >= 4;
+      save(); renderRoutine();
+    }
+    function renderRoutine() {
+      const total = state.routine.reduce((s, r) => s + Number(r.hours || 0), 0);
+      document.getElementById('routine-summary').textContent = `${total} / 16 ساعة`;
+      document.getElementById('routine-prog').style.width = `${Math.min(100, (total / 16) * 100)}%`;
+      document.getElementById('routine-list').innerHTML = state.routine.map((r, i) =>
+        `<div style="background:rgba(255,255,255,0.07);border-radius:10px;padding:8px 10px;">
+          <label class="row-between" style="font-size:12px;font-weight:700;">
+            <span class="row"><input type="checkbox" ${r.done ? 'checked' : ''} onchange="toggleRoutine(${i})" style="accent-color:var(--orange);"/>${r.label}</span>
+            <span>${r.hours} س</span>
+          </label>
+          <input type="range" min="0" max="4" step="0.5" value="${r.hours}" onchange="setRoutineHours(${i},this.value)" style="width:100%;margin-top:4px;accent-color:var(--orange);"/>
+        </div>`
+      ).join('');
+    }
+
+    function shiftMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    }
+    function toggleCalMode() {
+      calMode = calMode === 'grid' ? 'timeline' : 'grid';
+      document.getElementById('cal-toggle-btn').textContent = calMode === 'grid' ? 'الجدول الزمني' : 'التقويم';
+      renderCalendar();
+    }
+    function addCalEvent(e) {
+      e.preventDefault();
+      const date = document.getElementById('ev-date').value;
+      const title = document.getElementById('ev-title').value.trim();
+      if (!date || !title) return;
+      state.events.push({ date, title });
+      document.getElementById('ev-title').value = '';
+      save(); renderCalendar(); toast('تمت إضافة الحدث!');
+    }
+    function renderCalendar() {
+      const mName = new Date(calYear, calMonth, 1).toLocaleDateString('ar-IQ', { month: 'long', year: 'numeric' });
+      document.getElementById('cal-title').textContent = mName;
+      const gridWrap = document.getElementById('cal-grid-wrap');
+      const timeWrap = document.getElementById('cal-timeline-wrap');
+      if (calMode === 'grid') {
+        gridWrap.classList.remove('hidden'); timeWrap.classList.add('hidden');
+        const first = (new Date(calYear, calMonth, 1).getDay() + 6) % 7;
+        const total = new Date(calYear, calMonth + 1, 0).getDate();
+        const tStr = todayKey(0);
+        let html = '<div class="cal-grid">' + ['ن','ث','ر','خ','ج','س','ح'].map(d => `<div class="cal-head">${d}</div>`).join('');
+        for (let i = 0; i < first; i++) html += '<div class="cal-day empty"></div>';
+        for (let d = 1; d <= total; d++) {
+          const ds = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const hasEv = state.events.some(e => e.date === ds);
+          html += `<div class="cal-day ${ds === tStr ? 'today' : ''}"><span>${d}</span>${hasEv ? '<span class="cal-dot"></span>' : ''}</div>`;
+        }
+        gridWrap.innerHTML = html + '</div>';
+      } else {
+        gridWrap.classList.add('hidden'); timeWrap.classList.remove('hidden');
+        const sorted = [...state.events].sort((a, b) => a.date.localeCompare(b.date));
+        timeWrap.innerHTML = sorted.length ? sorted.map((ev, idx) =>
+          `<div class="row-between check-row"><span><strong>${ev.date}</strong> — ${ev.title}</span><button onclick="state.events.splice(${idx},1);save();renderCalendar();" style="background:none;border:none;color:var(--parchment);cursor:pointer;">✕</button></div>`
+        ).join('') : '<div style="font-size:12px;opacity:0.75;">لا توجد أحداث بعد.</div>';
+      }
+    }
+
+    function toggleStudyTimer() {
+      const btn = document.getElementById('timer-toggle-btn');
+      if (timerInt) { clearInterval(timerInt); timerInt = null; btn.textContent = 'ابدأ المؤقت'; return; }
+      btn.textContent = 'إيقاف مؤقت';
+      timerInt = setInterval(() => {
+        timerSecs++;
+        const h = String(Math.floor(timerSecs / 3600)).padStart(2, '0');
+        const m = String(Math.floor((timerSecs % 3600) / 60)).padStart(2, '0');
+        const s = String(timerSecs % 60).padStart(2, '0');
+        document.getElementById('study-timer-display').textContent = `${h}:${m}:${s}`;
+      }, 1000);
+    }
+    function resetStudyTimer() {
+      clearInterval(timerInt); timerInt = null; timerSecs = 0;
+      document.getElementById('study-timer-display').textContent = '00:00:00';
+      document.getElementById('timer-toggle-btn').textContent = 'ابدأ المؤقت';
+    }
+    function addUnit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('unit-input');
+      if (!inp.value.trim()) return;
+      state.units.push({ name: inp.value.trim(), progress: 0 });
+      inp.value = ''; save(); renderStudy();
+    }
+    function addExam(e) {
+      e.preventDefault();
+      const n = document.getElementById('exam-name').value.trim();
+      const d = document.getElementById('exam-date').value;
+      if (!n || !d) return;
+      state.exams.push({ name: n, date: d });
+      document.getElementById('exam-name').value = '';
+      save(); renderStudy();
+    }
+    function renderStudy() {
+      document.getElementById('study-units').innerHTML = state.units.map((u, i) =>
+        `<div class="stack" style="gap:4px;"><div class="row-between" style="font-size:12px;"><span>${u.name}</span><span>${u.progress}%</span></div><input type="range" min="0" max="100" value="${u.progress}" onchange="state.units[${i}].progress=Number(this.value);save();renderStudy();" style="width:100%;accent-color:var(--orange);"/></div>`
+      ).join('');
+      const now = new Date(); now.setHours(0,0,0,0);
+      document.getElementById('study-exams').innerHTML = state.exams.length ? state.exams.map(ex => {
+        const diff = Math.ceil((new Date(ex.date) - now) / 86400000);
+        return `<div class="row-between check-row"><span><strong>${ex.name}</strong> (${ex.date})</span><span style="font-weight:800;color:var(--parchment);">${diff >= 0 ? 'باقي ' + diff + ' يوم' : 'انتهى'}</span></div>`;
+      }).join('') : '<div style="font-size:12px;opacity:0.75;">لا توجد امتحانات مسجلة بعد.</div>';
+    }
+
+    function shiftDeenDay(d) { deenOffset = d === 0 ? 0 : deenOffset + d; renderDeen(); }
+    function saveCurrentStory() {
+      const idx = Math.abs((new Date().getDate() + deenOffset) % DEEN_STORIES.length);
+      const st = DEEN_STORIES[idx];
+      if (!state.savedStories.some(s => s.title === st.title)) {
+        state.savedStories.push(st); save(); renderDeen(); toast('تم حفظ القصة!');
+      } else toast('محفوظة مسبقاً!');
+    }
+    function toggleAmalDone() {
+      const k = todayKey(deenOffset);
+      state.amalDoneDays[k] = document.getElementById('deen-amal-check').checked;
+      if (state.amalDoneDays[k]) { state.roomState = 'praying'; applyCharacter(); }
+      save();
+    }
+    function renderDeen() {
+      const dt = new Date(); dt.setDate(dt.getDate() + deenOffset);
+      const si = Math.abs((dt.getDate() + dt.getMonth()) % DEEN_STORIES.length);
+      const vi = Math.abs((dt.getDate() + 1) % DEEN_VERSES.length);
+      document.getElementById('deen-story-title').textContent = DEEN_STORIES[si].title;
+      document.getElementById('deen-story-body').textContent = DEEN_STORIES[si].body;
+      document.getElementById('deen-verse-text').textContent = `"${DEEN_VERSES[vi].text}"`;
+      document.getElementById('deen-verse-ref').textContent = DEEN_VERSES[vi].ref;
+      document.getElementById('deen-amal-day').textContent = `الأعمال المستحبة — ${dt.toLocaleDateString('ar-IQ', { weekday: 'long' })}`;
+      document.getElementById('deen-amal-text').textContent = WEEKDAY_AMALS[dt.getDay()];
+      document.getElementById('deen-amal-check').checked = !!state.amalDoneDays[todayKey(deenOffset)];
+      const sv = document.getElementById('saved-stories-list');
+      sv.innerHTML = state.savedStories.length ? state.savedStories.map((s, i) =>
+        `<div class="row-between check-row"><span><strong>${s.title}</strong></span><button onclick="state.savedStories.splice(${i},1);save();renderDeen();" style="background:none;border:none;color:var(--parchment);cursor:pointer;">✕</button></div>`
+      ).join('') : '<div style="font-size:12px;opacity:0.7;">لا توجد قصص محفوظة بعد.</div>';
+    }
+
+    function addGoal(e) {
+      e.preventDefault();
+      const v = document.getElementById('goal-input').value.trim();
+      if (!v) return;
+      state.goals.push({ id: 'g_' + Date.now(), text: v, done: false });
+      document.getElementById('goal-input').value = '';
+      save(); renderGoals();
+    }
+    function uploadVisionImg(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => { state.visionImages.push(ev.target.result); save(); renderGoals(); toast('تمت الإضافة إلى لوحة الرؤية!'); };
+      r.readAsDataURL(f);
+    }
+    function renderGoals() {
+      document.getElementById('goals-list').innerHTML = state.goals.length ? state.goals.map((g, i) =>
+        `<div class="row-between check-row">
+          <label class="row"><input type="checkbox" ${g.done ? 'checked' : ''} onchange="state.goals[${i}].done=!state.goals[${i}].done;save();renderGoals();"/><span class="${g.done ? 'done-text' : ''}">${g.text}</span></label>
+          <button onclick="state.goals.splice(${i},1);save();renderGoals();" style="background:none;border:none;color:var(--parchment);cursor:pointer;">✕</button>
+        </div>`
+      ).join('') : '<div style="font-size:12px;opacity:0.75;">لا توجد أهداف بعد — أضف أهدافك الخاصة أعلاه!</div>';
+      document.getElementById('vision-grid').innerHTML = state.visionImages.length ? state.visionImages.map((src, i) =>
+        `<div class="vision-tile"><img src="${src}" alt="رؤية"/><button class="vision-del" onclick="state.visionImages.splice(${i},1);save();renderGoals();">✕</button></div>`
+      ).join('') : '<div style="font-size:12px;opacity:0.75;">ارفع صوراً لبناء لوحة رؤيتك لعام ٢٠٢٧!</div>';
+    }
+
+    function renderSquares() {
+      const now = new Date();
+      const start2027 = new Date(2027, 0, 1);
+      const started = now >= start2027;
+      document.getElementById('squares-status').textContent = started
+        ? 'عام ٢٠٢٧ بدأ! اضغط على المربعات لتعليم كل يوم.'
+        : 'العد التنازلي نشط — يبدأ العد في ١ يناير ٢٠٢٧.';
+      let filled = 0, html = '';
+      for (let i = 1; i <= 365; i++) {
+        const f = !!state.squares2027[i];
+        if (f) filled++;
+        html += `<div class="sq ${f ? 'filled' : ''} ${!started ? 'future' : ''}" title="اليوم ${i} من ٢٠٢٧" onclick="toggleSquare(${i})"></div>`;
+      }
+      document.getElementById('squares-grid').innerHTML = html;
+      document.getElementById('squares-count-pill').textContent = `${filled} / 365 يوم`;
+    }
+    function toggleSquare(day) {
+      if (new Date() < new Date(2027, 0, 1)) { toast('يبدأ العد في ١ يناير ٢٠٢٧!'); return; }
+      state.squares2027[day] = !state.squares2027[day];
+      save(); renderSquares();
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `hassan-2027-backup-${todayKey(0)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      toast('تم تحميل النسخة الاحتياطية!');
+    }
+    function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed };
+          save();
+          rerenderAll();
+          toast('تمت استعادة البيانات بنجاح!');
+        } catch (err) {
+          toast('ملف النسخة الاحتياطية غير صالح');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function rerenderAll() {
+      applySky(); applyCharacter(); renderQuote(); renderHabits(); renderTodos();
+      renderRoutine(); renderCalendar(); renderStudy(); renderDeen();
+      renderGoals(); renderSquares();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      tickClock(); setInterval(tickClock, 30000);
+      rerenderAll();
+    });
+  </script>
+</body>
+</html>
